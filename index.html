@@ -1,35 +1,181 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prompt Relay • ChatGPT Project Migration Kit</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f6f0;color:#192820;font:16px/1.55 Arial,sans-serif}main{width:min(1060px,92%);margin:auto}nav,footer,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}nav,footer{padding:22px 0;border-bottom:1px solid #d8ddd3}strong{display:flex;align-items:center;font-size:20px;letter-spacing:-.7px;gap:10px}i{background:#173c31;color:#deff82;padding:1px 9px;border-radius:10px;font: bold 25px/1.45 Arial}a,button{color:inherit;font:600 14px Arial;text-decoration:none;cursor:pointer}a:hover{text-decoration:underline}header{text-align:center;padding:56px 0 36px}small{font:bold 12px monospace;letter-spacing:1.6px;color:#426354}h1{font-size:clamp(38px,5.4vw,72px);letter-spacing:-.065em;line-height:1.05;margin:16px 0}em{font-family:Georgia;color:#287456;font-weight:400}p{color:#546259;margin:0}header p{font-size:18px}section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}article{background:white;border:1px solid #dce1d7;padding:clamp(20px,3vw,34px);border-radius:24px;box-shadow:0 5px 12px #20371705;display:flex;flex-direction:column}article+article{background:#163b32;color:white;border-color:#163b32}article+article p,article+article small{color:#cadaD4}.icon{display:grid;place-items:center;width:56px;height:56px;border-radius:17px;color:#143b30;background:#dcf88e}article+article .icon{background:#b7e7da}svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}h2{font-size:clamp(24px,2.2vw,32px);line-height:1.18;letter-spacing:-1px;margin:26px 0 12px}.actions{margin-top:auto;padding-top:30px;justify-content:flex-start;gap:22px}button{border:0;background:none;padding:0}button:hover{opacity:.82}.copy{display:flex;align-items:center;gap:9px;background:#163b32;color:white;border-radius:12px;padding:15px 19px}article+article .copy{background:#dcf88e;color:#163b32}.copy svg{width:18px;height:18px}details{overflow-wrap:anywhere;margin:24px 0;padding:18px 22px;border:1px solid #d4dace;border-radius:16px}summary{cursor:pointer;font-weight:bold}li{margin:12px 0}footer{border:0;color:#57665c;font-size:14px}dialog{border:0;border-radius:20px;width:min(92%,730px);padding:26px}dialog::backdrop{background:#0c211abc}textarea{display:block;resize:none;width:100%;height:55vh;margin:20px 0;padding:15px;font:14px/1.6 monospace;border:1px solid #ccd6cd;border-radius:10px}#close{font-size:26px} @media(max-width:740px){section{grid-template-columns:1fr}header{padding:34px 0 26px}header p{font-size:16px}strong{font-size:17px}.actions{gap:15px}.copy{padding:14px}footer{flex-wrap:wrap}}
+
+select{font:inherit;font-size:15px;color:inherit;border:1px solid #bccbc2;background:white;padding:6px 10px;border-radius:10px;margin-left:auto}
+html:not(:lang(en)) :is(button,a,small,h1,h2,em,strong){font-family:Arial,sans-serif;letter-spacing:normal;line-height:1.5;font-style:normal}
+html:not(:lang(en)) h1{font-size:clamp(28px,4vw,52px);text-wrap:balance}
+html:not(:lang(en)) em{display:block}
+.actions,.row,nav{flex-wrap:wrap}small{text-transform:uppercase}
+@media(max-width:480px){nav{gap:7px}select{max-width:105px}strong{gap:4px;font-size:15px}.actions{gap:10px}.copy{padding:11px}dialog{padding:16px}}
 </style>
-<main><nav><strong><i>⇄</i> Prompt Relay</strong><a href="https://github.com/bikram8538/chatgpt-project-migration-kit">GitHub ↗</a></nav>
+<main><nav><strong><i>⇄</i> Prompt Relay</strong><select id="language"><option value="en" lang="en">English</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option></select><a href="https://github.com/bikram8538/chatgpt-project-migration-kit">GitHub ↗</a></nav>
 <header><small>CHATGPT PROJECT MIGRATION KIT</small><h1>Move projects. <em>Keep context.</em></h1><p>Two prompts to carry your work from one ChatGPT account to another.</p></header>
 <section></section>
-<details lang="bn"><summary>কীভাবে ব্যবহার করবেন? &nbsp; বাংলা গাইড</summary>
-<ol><li>প্রথম Prompt কপি করে পুরোনো Project-এর নতুন চ্যাটে পাঠান। কোন তথ্য বাদ গেছে দেখে নিন।</li><li>ব্যাকআপ ZIP ডাউনলোড করে খুলুন। ফাইল তৈরি না হলে ছয়টি নথি আলাদা করে সেভ করুন।</li><li>গোপন তথ্য সরিয়ে নতুন Project-এর Sources-এ নথি ও দরকারি মূল ফাইলগুলো যোগ করুন।</li><li>দ্বিতীয় Prompt নতুন চ্যাটে পাঠান। উত্তরে পাওয়া নির্দেশনা যাচাই করে Project Settings → Instructions-এ সেভ করুন।</li><li>নতুন চ্যাটে PROJECT_RESTORATION_PROMPT.txt-এর লেখা পাঠিয়ে আগের সিদ্ধান্ত ও বাকি কাজ মিলিয়ে নিন।</li></ol>
-<p>পুরো চ্যাট হিস্ট্রি, মেমোরি বা অ্যাপের সংযোগ নিজে থেকে স্থানান্তর হয় না। ব্যক্তিগত ব্যাকআপ পাবলিক রাখবেন না।</p></details>
+<details id="guide"></details><details id="faq"></details>
 <footer>Built by Bikram Bagdi<a href="https://github.com/bikram8538/chatgpt-project-migration-kit#readme">Full instructions ↗</a></footer></main>
-<dialog aria-labelledby="title"><div class="row"><b id="title"></b><button id="close" aria-label="Close">×</button></div><textarea readonly aria-label="Full prompt"></textarea><div class="row"><button class="copy">Copy prompt</button><a download>Download TXT ↓</a></div><p role="status"></p></dialog>
+<dialog aria-labelledby="title"><div class="row"><b id="title"></b><button id="close" aria-label="Close">×</button></div><textarea lang="en" readonly aria-label="Full prompt"></textarea><div class="row"><button class="copy">Copy prompt</button><a download>Download TXT ↓</a></div><p role="status"></p></dialog>
 <script>
 const $=s=>document.querySelector(s), modal=$('dialog'), area=$('textarea');
 const files=['01-universal-project-migration.txt','02-master-instruction-generator.txt'];
-const names=['Universal Project Migration','Master Instruction Generator'];
-const info=['Paste into your old project to create a backup of decisions, preferences and unfinished work.','Upload your backup to the new project, then paste this prompt to generate project instructions.'];
+const translations={
+  "en": [
+    "English",
+    "Language",
+    "ChatGPT Project Migration Kit",
+    "Switch accounts.",
+    "Keep your project context.",
+    "Use these two English prompts to move your work between ChatGPT accounts.",
+    "Old account",
+    "New account",
+    "Universal Project Migration",
+    "Master Instruction Generator",
+    "Create a backup of your decisions, preferences and unfinished work in the original project.",
+    "Upload the backup to your new project, then generate instructions for future chats.",
+    "Copy prompt",
+    "Preview",
+    "Copied ✓",
+    "Close",
+    "Download TXT",
+    "Full prompt in English",
+    "How to move your project",
+    "Questions & troubleshooting",
+    "Full guide",
+    "Built by Bikram Bagdi",
+    "Copy the first prompt into a new chat in the original project. Check the report for missing conversations, files and recent decisions.",
+    "Download and extract the backup ZIP. If no ZIP is available, save the six documents separately using the filenames provided.",
+    "Remove secrets and private details. Create a project in the new account and add the documents and necessary original files to Sources.",
+    "Send the second prompt in the new project. Review the generated instructions and save that response under Project settings → Instructions.",
+    "Open a fresh chat and send the contents of PROJECT_RESTORATION_PROMPT.txt. Verify the latest decisions, completed work and next task before continuing.",
+    "Does this transfer everything?",
+    "Only accessible information can be summarized. Chat history, account memory and app connections do not transfer automatically. Reconnect services separately.",
+    "What if something is missing?",
+    "Add the missing files or relevant chat excerpts to the original project and regenerate the backup. Replace outdated copies in the new project.",
+    "Why are the prompts in English?",
+    "Both prompts stay identical across languages. You can ask ChatGPT to explain the results in your language.",
+    "What if Copy fails?",
+    "Open Preview, select the text and copy it manually, or download the TXT file.",
+    "Unable to load this prompt. Try the TXT link or reload the page.",
+    "Text selected. Use Copy or press Ctrl/Cmd + C.",
+    "Backup files"
+  ],
+  "hi": [
+    "हिन्दी",
+    "भाषा",
+    "ChatGPT प्रोजेक्ट ट्रांसफ़र किट",
+    "खाता बदलें।",
+    "काम वहीं से आगे बढ़ाएँ।",
+    "एक ChatGPT खाते से दूसरे में अपना काम ले जाने के लिए इन दो अंग्रेज़ी प्रॉम्प्ट का इस्तेमाल करें।",
+    "पुराना खाता",
+    "नया खाता",
+    "प्रोजेक्ट का बैकअप बनाएँ",
+    "प्रोजेक्ट के निर्देश तैयार करें",
+    "पुराने प्रोजेक्ट में लिए गए फैसलों, अपनी पसंद और अधूरे काम का बैकअप बनाएँ।",
+    "नए प्रोजेक्ट में बैकअप अपलोड करें और आगे की चैट के लिए निर्देश तैयार करें।",
+    "प्रॉम्प्ट कॉपी करें",
+    "पूरा देखें",
+    "कॉपी हो गया ✓",
+    "बंद करें",
+    "TXT डाउनलोड करें",
+    "पूरा अंग्रेज़ी प्रॉम्प्ट",
+    "प्रोजेक्ट कैसे ट्रांसफ़र करें",
+    "सवाल और समाधान",
+    "पूरी गाइड",
+    "बिक्रम बागदी द्वारा निर्मित",
+    "पुराने प्रोजेक्ट की नई चैट में पहला प्रॉम्प्ट भेजें। रिपोर्ट में देखें कि कोई ज़रूरी बातचीत, फ़ाइल या हाल का फैसला छूट तो नहीं गया।",
+    "बैकअप ZIP डाउनलोड करके खोलें। अगर ZIP न मिले तो छहों दस्तावेज़ों को दिए गए नामों से अलग-अलग सेव करें।",
+    "पासवर्ड और निजी जानकारी हटा दें। नए खाते में प्रोजेक्ट बनाकर उसके Sources में दस्तावेज़ और ज़रूरी मूल फ़ाइलें जोड़ें।",
+    "नए प्रोजेक्ट में दूसरा प्रॉम्प्ट भेजें। जवाब में मिले निर्देश जाँचें और उन्हें Project settings → Instructions में सेव करें।",
+    "नई चैट खोलें और PROJECT_RESTORATION_PROMPT.txt का पूरा टेक्स्ट भेजें। आगे बढ़ने से पहले हाल के फैसले, पूरा हुआ काम और अगला कदम जाँच लें।",
+    "क्या सब कुछ ट्रांसफ़र हो जाएगा?",
+    "केवल उपलब्ध जानकारी का सार बन सकता है। चैट हिस्ट्री, खाते की मेमोरी और ऐप कनेक्शन अपने आप ट्रांसफ़र नहीं होते। सेवाएँ दोबारा जोड़ें।",
+    "अगर कुछ छूट जाए तो क्या करें?",
+    "पुराने प्रोजेक्ट में छूटी हुई फ़ाइलें या बातचीत के ज़रूरी हिस्से जोड़कर फिर से बैकअप बनाएँ। नए प्रोजेक्ट में पुरानी कॉपियाँ बदलें।",
+    "प्रॉम्प्ट अंग्रेज़ी में क्यों हैं?",
+    "हर भाषा में दोनों प्रॉम्प्ट एक जैसे रहते हैं। आप ChatGPT से जवाब हिन्दी में समझाने के लिए कह सकते हैं।",
+    "कॉपी न हो तो क्या करें?",
+    "‘पूरा देखें’ खोलें और टेक्स्ट चुनकर कॉपी करें या TXT फ़ाइल डाउनलोड करें।",
+    "प्रॉम्प्ट लोड नहीं हुआ। TXT लिंक खोलें या पेज फिर से लोड करें।",
+    "टेक्स्ट चुना गया है। कॉपी करें या Ctrl/Cmd + C दबाएँ।",
+    "बैकअप फ़ाइलें"
+  ],
+  "bn": [
+    "বাংলা",
+    "ভাষা",
+    "ChatGPT প্রজেক্ট স্থানান্তর কিট",
+    "অ্যাকাউন্ট বদলান।",
+    "যেখান থেকে থেমেছিলেন, সেখান থেকেই শুরু করুন।",
+    "এক ChatGPT অ্যাকাউন্ট থেকে অন্যটিতে কাজ নিয়ে যেতে এই দুটো ইংরেজি প্রম্পট ব্যবহার করুন।",
+    "পুরোনো অ্যাকাউন্ট",
+    "নতুন অ্যাকাউন্ট",
+    "প্রজেক্টের ব্যাকআপ তৈরি করুন",
+    "প্রজেক্টের নির্দেশনা তৈরি করুন",
+    "পুরোনো প্রজেক্টের সিদ্ধান্ত, আপনার পছন্দ আর অসমাপ্ত কাজের ব্যাকআপ তৈরি করুন।",
+    "নতুন প্রজেক্টে ব্যাকআপ আপলোড করে পরের চ্যাটগুলোর জন্য নির্দেশনা তৈরি করুন।",
+    "প্রম্পট কপি করুন",
+    "পুরোটা দেখুন",
+    "কপি হয়েছে ✓",
+    "বন্ধ করুন",
+    "TXT ডাউনলোড করুন",
+    "সম্পূর্ণ ইংরেজি প্রম্পট",
+    "প্রজেক্ট কীভাবে স্থানান্তর করবেন",
+    "প্রশ্ন ও সমাধান",
+    "সম্পূর্ণ গাইড",
+    "তৈরি করেছেন বিক্রম বাগদি",
+    "পুরোনো প্রজেক্টের নতুন চ্যাটে প্রথম প্রম্পট পাঠান। রিপোর্টে কোনো গুরুত্বপূর্ণ চ্যাট, ফাইল বা সাম্প্রতিক সিদ্ধান্ত বাদ পড়েছে কি না দেখুন।",
+    "ব্যাকআপ ZIP ডাউনলোড করে খুলুন। ZIP না পেলে ছয়টি নথি নির্দিষ্ট নামে আলাদা করে সেভ করুন।",
+    "পাসওয়ার্ড ও ব্যক্তিগত তথ্য সরিয়ে দিন। নতুন অ্যাকাউন্টে প্রজেক্ট খুলে Sources-এ নথি ও প্রয়োজনীয় মূল ফাইলগুলো যোগ করুন।",
+    "নতুন প্রজেক্টে দ্বিতীয় প্রম্পট পাঠান। উত্তরে পাওয়া নির্দেশনা যাচাই করে Project settings → Instructions-এ সেভ করুন।",
+    "নতুন চ্যাটে PROJECT_RESTORATION_PROMPT.txt-এর পুরো লেখা পাঠান। কাজ শুরুর আগে সর্বশেষ সিদ্ধান্ত, সম্পন্ন কাজ ও পরের ধাপ মিলিয়ে নিন।",
+    "সবকিছু কি স্থানান্তর হবে?",
+    "শুধু উপলব্ধ তথ্যের সারাংশ তৈরি করা যায়। চ্যাট হিস্ট্রি, অ্যাকাউন্ট মেমোরি আর অ্যাপের সংযোগ নিজে থেকে স্থানান্তর হয় না। পরিষেবাগুলো আবার যুক্ত করুন।",
+    "কিছু বাদ পড়লে কী করব?",
+    "পুরোনো প্রজেক্টে বাদ পড়া ফাইল বা চ্যাটের দরকারি অংশ যোগ করে আবার ব্যাকআপ তৈরি করুন। নতুন প্রজেক্টে পুরোনো কপিগুলো বদলে দিন।",
+    "প্রম্পট ইংরেজিতে কেন?",
+    "সব ভাষায় দুটো প্রম্পটের লেখা একই থাকে। চাইলে ChatGPT-কে বাংলায় উত্তর বুঝিয়ে দিতে বলতে পারেন।",
+    "কপি না হলে কী করব?",
+    "‘পুরোটা দেখুন’ খুলে লেখা সিলেক্ট করে কপি করুন অথবা TXT ফাইল ডাউনলোড করুন।",
+    "প্রম্পট লোড হয়নি। TXT লিংক খুলুন বা পেজ আবার লোড করুন।",
+    "লেখা সিলেক্ট করা হয়েছে। কপি করুন অথবা Ctrl/Cmd + C চাপুন।",
+    "ব্যাকআপ ফাইল"
+  ]
+};
+const picker=$('#language');
+let t, names, info;
+function render(lang){
+ if(!Object.hasOwn(translations,lang))lang='en';
+ t=translations[lang]; names=t.slice(8,10);info=t.slice(10,12);
+ document.documentElement.lang=picker.value=lang;
+ document.title='Prompt Relay • '+t[2];
+ picker.setAttribute('aria-label',t[1]);
+ $('header').innerHTML=`<small>${t[2]}</small><h1>${t[3]} <em>${t[4]}</em></h1><p>${t[5]}</p>`;
+ $('#guide').innerHTML='<summary>'+t[18]+'</summary><ol>'+t.slice(22,27).map(x=>'<li>'+x+'</li>').join('')+'</ol>';
+ $('#faq').innerHTML='<summary>'+t[19]+'</summary>'+[27,29,31,33].map(i=>'<h3>'+t[i]+'</h3><p>'+t[i+1]+'</p>').join('');
+ $('footer').firstChild.textContent=t[21]; $('footer a').textContent=t[20]+' ↗';
+ $('#close').setAttribute('aria-label',t[15]);area.setAttribute('aria-label',t[17]);
+ $('dialog a').textContent=t[16]+' ↓';clearTimeout($('dialog .copy').timer);$('dialog .copy').textContent=t[12];
+ $('section').replaceChildren(); cards()
+}
+picker.onchange=()=>{render(picker.value);try{localStorage.setItem('relay-language',picker.value)}catch{}};
+let initial=(navigator.languages||[navigator.language]).map(x=>x.toLowerCase().split('-')[0]).find(x=>Object.hasOwn(translations,x))||'en';
+try{initial=localStorage.getItem('relay-language')||initial}catch{}
 const prompts=files.map(file=>fetch(file).then(async r=>{if(!r.ok)throw Error();return await r.text()}).catch(()=>null));
 function preview(i,value){
- $('#title').textContent=names[i];area.value=value||'Prompt unavailable. Try the TXT link or reload this page.';
+ $('#title').textContent=names[i];area.value=value||t[35];
  $('dialog a').href=files[i];$('dialog button.copy').onclick=e=>copy(i,e.currentTarget);$('dialog button.copy').disabled=!value;$('[role=status]').textContent='';if(!modal.open)modal.showModal()
 }
 $('#close').onclick=()=>modal.close();
 async function copy(i,b){
  const value=await prompts[i];if(!value)return preview(i,value);
  try{await navigator.clipboard.writeText(value)}catch{
- preview(i,value);area.focus();area.select();if(!document.execCommand('copy')){$('[role=status]').textContent='Text selected. Use Copy or press Ctrl/Cmd + C.';return}}
- const label=b.querySelector('span')||b;label.textContent='Copied ✓';clearTimeout(b.timer);b.timer=setTimeout(()=>label.textContent='Copy prompt',1900)
+ preview(i,value);area.focus();area.select();if(!document.execCommand('copy')){$('[role=status]').textContent=t[36];return}}
+ const label=b.querySelector('span')||b;label.textContent=t[14];clearTimeout(b.timer);b.timer=setTimeout(()=>label.textContent=t[12],1900)
 }
-names.forEach((name,i)=>{
+function cards(){names.forEach((name,i)=>{
  const card=document.createElement('article');
- card.innerHTML=`<div class="row"><div class="icon"><svg viewBox="0 0 24 24"><path d="M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4M12 3v12M7 ${i?10:8}l5 ${i?5:-5} 5 ${i?-5:5}"/></svg></div><small>0${i+1} / ${i?'NEW':'OLD'} ACCOUNT</small></div><h2>${name}</h2><p>${info[i]}</p><div class="actions"><button class="copy" aria-live="polite"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg><span>Copy prompt</span></button><button>Preview ↗</button></div>`;
+ card.innerHTML=`<div class="row"><div class="icon"><svg viewBox="0 0 24 24"><path d="M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4M12 3v12M7 ${i?10:8}l5 ${i?5:-5} 5 ${i?-5:5}"/></svg></div><small>0${i+1} / ${t[6+i]}</small></div><h2>${name}</h2><p>${info[i]}</p><div class="actions"><button class="copy" aria-live="polite"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg><span>${t[12]}</span></button><button>${t[13]} ↗</button></div>`;
  const [c,p]=card.querySelectorAll('button');c.onclick=()=>copy(i,c);p.onclick=async()=>preview(i,await prompts[i]);$('section').append(card)
 })
+}
+render(initial);
 </script></html>
